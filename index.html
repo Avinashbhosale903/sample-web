@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspirations International School | The Future of Learning</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #121721;    /* Onyx Navy - Trust */
+            --bg-light: #FDFCFB;   /* Soft Pearl - Prestige */
+            --teal: #0A7373;       /* Rich Peacock - Growth */
+            --gold: #C99F5B;       /* Burnished Gold - Prestige */
+            --text-dark: #222;
+            --text-light: #FDFCFB;
+            --font-head: 'Playfair Display', serif; /* Elegant, traditional feel */
+            --font-body: 'Montserrat', sans-serif;  /* Clean, modern feel */
+            --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1); /* Slower, smoother fade */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            color: var(--gold); /* Set all heads to gold for elite feel */
+        }
+
+        /* --- Global Elements --- */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            border-radius: 4px; /* Slightly squarer for traditional feel */
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 159, 91, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            border-color: var(--gold);
+            color: var(--gold);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* --- Navigation (Glassmorphism + Gold) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(18, 23, 33, 0.9); /* Dark background */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(201, 159, 91, 0.2); /* Soft gold border */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-logo {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- Hero Section (Split Image/Text) --- */
+        .hero {
+            height: 100vh;
+            background-color: var(--bg-dark);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .hero-text {
+            padding: 0 10%;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            color: #DDD;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        /* --- Welcome/Showcase Section --- */
+        .welcome {
+            padding: 120px 0;
+        }
+
+        .split-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .showcase-img {
+            width: 100%;
+            height: 500px;
+            border-radius: 4px;
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* --- Pillars Section --- */
+        .pillars {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .pillar-card {
+            background: #fff;
+            padding: 4rem 3rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-card i {
+            font-size: 4rem;
+            color: var(--teal);
+            margin-bottom: 2rem;
+        }
+
+        /* --- Testimonial (Parallax Image) --- */
+        .testimonial {
+            height: 80vh;
+            background: linear-gradient(rgba(18, 23, 33, 0.9), rgba(18, 23, 33, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756defefe?auto=format&fit=crop&q=80&w=2070') center center;
+            background-attachment: fixed; /* Parallax effect */
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-align: center;
+            padding: 0 15%;
+        }
+
+        .quote {
+            font-size: 2.2rem;
+            font-family: var(--font-head);
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Contact/CTA --- */
+        .contact {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .cta-content {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 100px 5%;
+            border-radius: 4px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-img { display: none; }
+            .hero-text { padding: 15vh 10%; }
+            .split-showcase { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">
+            <i class="fas fa-landmark"></i>
+            Aspirations
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">The Academy</a></li>
+            <li><a href="#pillars">Core Pillars</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p style="text-transform: uppercase; letter-spacing: 5px; color: var(--gold);" data-aos="fade-up">Elite Educational Academy</p>
+            <h1 data-aos="fade-up" data-aos-delay="200">Inspiring Futures, <br>Nurturing Leaders.</h1>
+            <p data-aos="fade-up" data-aos-delay="400">Discover a world-class institution where traditional values meet innovative learning.</p>
+            <div data-aos="fade-up" data-aos-delay="600">
+                <a href="#contact" class="btn btn-gold">Explore The Campus</a>
+                <a href="#pillars" class="btn btn-outline">Our Philosophy</a>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=2070" alt="Students in Lab" class="hero-img">
+    </section>
+
+    <section class="welcome" id="about">
+        <div class="container split-showcase">
+            <div data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=2070" alt="Modern Library" class="showcase-img">
+            </div>
+            <div class="welcome-text" data-aos="fade-left">
+                <p style="color: var(--teal); letter-spacing: 3px;">OUR MISSION</p>
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">A Legacy of Excellence</h2>
+                <p style="font-size: 1.15rem; color: #666; margin-bottom: 2rem;">Aspirations International School provides a prestigious and demanding educational environment for ambitious minds. Our focus extends beyond academics; we integrate advanced technology with holistic growth.</p>
+                <a href="#" class="btn btn-gold" style="font-size: 0.9rem; padding: 0.8rem 2rem;">View Our Campus</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pillars" id="pillars">
+        <div class="container">
+            <p style="color: var(--teal); letter-spacing: 3px;" data-aos="fade-up">FOUNDATIONS FOR LIFE</p>
+            <h2 style="font-size: 3.5rem;" data-aos="fade-up">Distinguished Growth</h2>
+            <div class="pillar-grid">
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-university"></i>
+                    <h3>Academic Brilliance</h3>
+                    <p style="margin-top: 15px; color: #777;">A challenging international curriculum taught by elite global faculty.</p>
+                </div>
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Innovative Learning</h3>
+                    <p style="margin-top: 15px; color: #777;">AI-integrated labs and future-focused methodology for digital ages.</p>
+                </div>
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Character & Values</h3>
+                    <p style="margin-top: 15px; color: #777;">Nurturing integrity, leadership, and resilience through our unique core values.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial" data-aos="zoom-out">
+        <div>
+            <p class="quote">"Aspirations Academy didn't just teach my daughter; it showed her how to think differently about the world and her future."</p>
+            <h4 style="font-weight: 700; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 3px; font-size: 1.1rem; color: #FFF;">— DR. ELIZA CHEN, PARENT</h4>
+        </div>
+    </section>
+
+    <section class="contact" id="admissions">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <p style="color: var(--gold); letter-spacing: 3px;">ENROLLMENT 2026-27</p>
+                <h2 style="font-size: 3rem; color: #FFF; margin: 1rem 0 2rem;">Your Journey to <span style="color: var(--gold);">Greatness</span> Starts Here</h2>
+                <a href="mailto:contact@aspirations.edu" class="btn btn-gold">Inquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 60px 5%; background: #0b0e14; color: #888; text-align: center;">
+        <p style="letter-spacing: 3px; color: #FFF; font-weight: 700; margin-bottom: 10px;">ASPIRATIONS INTERNATIONAL ACADEMY</p>
+        <p style="font-size: 0.9rem;">&copy; 2026 All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 15px; border-top: 1px solid #333; padding-top: 15px; max-width: 400px; margin-left: auto; margin-right: auto;">Sample Demo by Avinash Bhosale - Expert in School Web Deployment</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1200, /* Slightly slower, smoother animation */
+            once: true
+        });
+    </script>
+</body>
